@@ -16,6 +16,7 @@ jobs:
           flutter-version: '3.24.0'
       - run: flutter create . --project-name online_music_player --platforms=android
       - run: git checkout -- pubspec.yaml lib/main.dart
+      - run: sed -i 's/id "org.jetbrains.kotlin.android" version "[^"]*"/id "org.jetbrains.kotlin.android" version "1.9.24"/g' android/settings.gradle
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
