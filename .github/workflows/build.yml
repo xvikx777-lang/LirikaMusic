@@ -10,7 +10,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
-      - run: flutter create .
+      - run: flutter create . --project-name online_music_player --platforms=android
+      - run: git checkout -- pubspec.yaml lib/main.dart
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
@@ -24,7 +25,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
-      - run: flutter create .
+      - run: flutter create . --project-name online_music_player --platforms=ios
+      - run: git checkout -- pubspec.yaml lib/main.dart
       - run: flutter pub get
       - run: /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" ios/Runner/Info.plist
       - run: /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string audio" ios/Runner/Info.plist
