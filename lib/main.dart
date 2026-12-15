@@ -62,7 +62,7 @@ class _LirikaHomeState extends State<LirikaHome> with SingleTickerProviderStateM
 
     // 1. Поиск через Deezer API (мгновенно работает в РФ и по всему миру)
     try {
-      final res = await http.get(Uri.parse('https://deezer.com{Uri.encodeComponent(query)}&limit=30')).timeout(const Duration(seconds: 5));
+      final res = await http.get(Uri.https('https://deezer.com', '/search', {'q': query, 'limit': '30'})}&limit=30')).timeout(const Duration(seconds: 5));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body)['data'] as List? ?? [];
         for (var j in data) {
@@ -83,7 +83,7 @@ class _LirikaHomeState extends State<LirikaHome> with SingleTickerProviderStateM
     // 2. Резервный источник iTunes API
     if (found.isEmpty) {
       try {
-        final res = await http.get(Uri.parse('https://apple.com{Uri.encodeComponent(query)}&media=music&limit=30')).timeout(const Duration(seconds: 5));
+        final res = await http.get(Uri.https('https://apple.com', '/search', {'term': query, 'media': 'music', 'limit': '30'})}&media=music&limit=30')).timeout(const Duration(seconds: 5));
         if (res.statusCode == 200) {
           final data = jsonDecode(res.body)['results'] as List? ?? [];
           for (var j in data) {

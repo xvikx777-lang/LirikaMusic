@@ -15,10 +15,10 @@ jobs:
         with:
           flutter-version: '3.24.0'
       - run: flutter create . --project-name online_music_player --platforms=android
-      - run: git checkout -- pubspec.yaml lib/main.dart
+      - run: git checkout -- pubspec.yaml lib/main.dart make_icon.py
       - run: sed -i 's/id "org.jetbrains.kotlin.android" version "[^"]*"/id "org.jetbrains.kotlin.android" version "1.9.24"/g' android/settings.gradle
       - run: sed -i 's/android:label="[^"]*"/android:label="Lirika Music"/g' android/app/src/main/AndroidManifest.xml
-      - run: mkdir -p assets && python3 -c "from PIL import Image, ImageDraw; img=Image.new('RGB',(1024,1024),'#0A0A0C'); d=ImageDraw.Draw(img); d.ellipse([120,120,904,904],fill='#FF6D00',outline='#FFD54F',width=24); d.rectangle([380,300,460,720],fill='#FFFFFF'); d.rectangle([380,640,660,720],fill='#FFFFFF'); img.save('assets/icon.png')"
+      - run: python3 make_icon.py
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter build apk --release
@@ -34,11 +34,11 @@ jobs:
         with:
           flutter-version: '3.24.0'
       - run: flutter create . --project-name online_music_player --platforms=ios
-      - run: git checkout -- pubspec.yaml lib/main.dart
+      - run: git checkout -- pubspec.yaml lib/main.dart make_icon.py
       - run: /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" ios/Runner/Info.plist
       - run: /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string audio" ios/Runner/Info.plist
       - run: /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Lirika Music" ios/Runner/Info.plist || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Lirika Music" ios/Runner/Info.plist
-      - run: mkdir -p assets && python3 -c "from PIL import Image, ImageDraw; img=Image.new('RGB',(1024,1024),'#0A0A0C'); d=ImageDraw.Draw(img); d.ellipse([120,120,904,904],fill='#FF6D00',outline='#FFD54F',width=24); d.rectangle([380,300,460,720],fill='#FFFFFF'); d.rectangle([380,640,660,720],fill='#FFFFFF'); img.save('assets/icon.png')"
+      - run: python3 make_icon.py
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter build ios --release --no-codesign
