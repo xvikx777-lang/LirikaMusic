@@ -1,0 +1,13 @@
+name: online_music_player
+description: LirikaMusic Player
+publish_to: 'none'
+version: 1.0.0+1
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  just_audio: ^0.9.40
+  http: ^1.2.2
+flutter:
+  uses-material-design: true
