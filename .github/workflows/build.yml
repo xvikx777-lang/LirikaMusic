@@ -14,7 +14,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
-      - run: flutter create . --project-name online_music_player --platforms=android
+      - run: flutter create . --project-name online_music_player --platforms=android,ios
       - run: git checkout -- pubspec.yaml lib/main.dart make_icon.py
       - run: sed -i 's/id "org.jetbrains.kotlin.android" version "[^"]*"/id "org.jetbrains.kotlin.android" version "1.9.24"/g' android/settings.gradle
       - run: sed -i 's/android:label="[^"]*"/android:label="Lirika Music"/g' android/app/src/main/AndroidManifest.xml
@@ -33,7 +33,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
-      - run: flutter create . --project-name online_music_player --platforms=ios
+      - run: flutter create . --project-name online_music_player --platforms=android,ios
       - run: git checkout -- pubspec.yaml lib/main.dart make_icon.py
       - run: /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" ios/Runner/Info.plist
       - run: /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string audio" ios/Runner/Info.plist
